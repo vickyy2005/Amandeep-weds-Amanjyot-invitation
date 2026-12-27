@@ -3,44 +3,20 @@ const audio=$('#audio');async function playMusic(){try{await audio.play();$('#mu
 $('#begin').onclick=()=>{$('#gate').classList.add('closed');$('#gate').inert=true;document.body.classList.remove('locked');$('.hero h1').focus({preventScroll:true});playMusic()};
 window.addEventListener('message',e=>{if(e.data==='open-invitation'){$('#gate').classList.add('closed');$('#gate').inert=true;document.body.classList.remove('locked');$('.hero h1').focus({preventScroll:true});playMusic()}else if(e.data==='skip-gate'){$('#gate').classList.add('closed');$('#gate').inert=true;document.body.classList.remove('locked')}});
 $('#music').onclick=()=>{if(audio.paused)playMusic();else{audio.pause();$('#music').setAttribute('aria-label','Play background music');$('#music span').textContent='Music off'}};
-const captions=['A moment, just us','Where our hearts meet','Together is a beautiful place','Under the city lights','A little joy, a little love','A promise to keep','Our everyday kind of magic','Every adventure, together','A lifetime of celebrations'];let photo=0;
-// Persistent prints keep their identity, tilt and dimensions throughout a slide.
-const track=$('.gallery-track'),mobileGallery=matchMedia('(max-width:600px)');
-let position=3,sliding=false,galleryAnimation=null;
+// Single couple photograph in "Our Moment" with lightbox preview.
 const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
-function galleryX(index=position){const visible=mobileGallery.matches?1:3;return -(index-(visible-1)/2)*$('.gallery').clientWidth/visible}
-function updateGallery(){
-  photo=(position-3+9)%9;
-  $('#photo-count').textContent=`${String(photo+1).padStart(2,'0')} / 09`;
-  [...track.children].forEach((card,index)=>{const visible=Math.abs(index-position)<=(mobileGallery.matches?0:1);card.tabIndex=visible?0:-1;card.setAttribute('aria-hidden',String(!visible))});
+const singleMomentBtn=$('#singleMomentBtn');
+if(singleMomentBtn){
+  singleMomentBtn.onclick=()=>{
+    const img=singleMomentBtn.querySelector('img');
+    $('#lightbox img').src=img.src;
+    $('#lightbox').classList.add('upright-photo');
+    $('#lightbox img').alt=img.alt;
+    $('#lightbox-caption').textContent='Amandeep & Amanjot';
+    $('#lightbox').showModal();
+  };
 }
-function gallery(){
-  for(let index=0;index<15;index++){
-    const i=(index-3+9)%9,b=document.createElement('button');
-    b.className='photo';b.dataset.photo=String(i);b.style.setProperty('--print-tilt',`${[-1.3,.8,-.5,1.1,-.8,.5,-1,.7,-.4][i]}deg`);
-    b.setAttribute('aria-label',`Open photograph ${i+1}: ${captions[i]}`);
-    const img=new Image();img.src=i===0?"assets/moment-1-new.png":i===6?"assets/moment-7-new.png":`assets/moment-${i+1}.jpg`;img.alt=`Amandeep and Amanjot — ${captions[i]}`;img.draggable=false;img.width=500;img.height=500;
-    const caption=document.createElement('span');caption.textContent=captions[i];b.append(img,caption);
-    b.onclick=()=>{$('#lightbox img').src=img.src;$('#lightbox').classList.toggle('upright-photo',i===7);$('#lightbox img').alt=img.alt;$('#lightbox-caption').textContent=caption.textContent;$('#lightbox').showModal()};track.append(b);
-  }
-  track.style.transform=`translate3d(${galleryX()}px,0,0)`;updateGallery();
-}
-function finishSlide(next){
-  position=next;if(position<3)position+=9;if(position>11)position-=9;
-  track.style.transform=`translate3d(${galleryX()}px,0,0)`;
-  if(galleryAnimation){galleryAnimation.cancel();galleryAnimation=null}
-  sliding=false;$('#prev').disabled=$('#next').disabled=false;updateGallery();
-}
-function slide(direction){
-  if(sliding)return;sliding=true;$('#prev').disabled=$('#next').disabled=true;
-  const next=position+direction;
-  if(reducedMotion.matches){finishSlide(next);return}
-  galleryAnimation=track.animate([{transform:`translate3d(${galleryX()}px,0,0)`},{transform:`translate3d(${galleryX(next)}px,0,0)`}],{duration:850,easing:'cubic-bezier(.22,.61,.36,1)',fill:'forwards'});
-  galleryAnimation.finished.then(()=>finishSlide(next)).catch(()=>{});
-}
-$('#prev').onclick=()=>slide(-1);$('#next').onclick=()=>slide(1);
-new ResizeObserver(()=>{if(sliding)finishSlide(position);else{track.style.transform=`translate3d(${galleryX()}px,0,0)`;updateGallery()}}).observe($('.gallery'));
-$('#close-photo').onclick=()=>$('#lightbox').close();$('#lightbox').onclick=e=>{if(e.target===$('#lightbox'))$('#lightbox').close()};gallery();
+$('#close-photo').onclick=()=>$('#lightbox').close();$('#lightbox').onclick=e=>{if(e.target===$('#lightbox'))$('#lightbox').close()};
 
 // Scratch away the actual paper layer; the only content below it is the date.
 const canvas=$('#scratch'),ctx=canvas.getContext('2d',{willReadFrequently:true});
