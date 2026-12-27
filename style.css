@@ -1,0 +1,176 @@
+/* ============================================================
+   Envelope Opening + Seamless Invitation Reveal
+   ============================================================ */
+
+:root {
+  --wine: #6e1a2e;
+  --gold-deep: #8a6431;
+  --blush: #f7e6df;
+  --font-caps: 'Cinzel', 'Times New Roman', serif;
+  --ease-soft: cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #ede0c5;
+  overflow: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+video { display: block; }
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Full-screen cloned invitation sitting right behind the envelope */
+.invitation-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #ede0c5;
+}
+
+#device-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+}
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: #e6dcd2 url('assets/intro/intro.webp?v=4') center / cover no-repeat;
+  cursor: pointer;
+  overflow: hidden;
+  outline: none;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+
+.intro-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.begin-button {
+  position: absolute;
+  left: 50%;
+  bottom: calc(11% + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 32px);
+  padding: 14px 18px;
+  text-align: center;
+  font-family: var(--font-caps);
+  font-size: clamp(0.84rem, 4.1vw, 1.02rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  text-transform: uppercase;
+  color: var(--wine);
+  text-shadow:
+    0 0 1px rgba(255, 250, 243, 0.95),
+    0 0 8px rgba(255, 250, 243, 0.9),
+    0 0 18px rgba(255, 250, 243, 0.7);
+  transition: opacity 400ms var(--ease-soft);
+}
+
+.begin-button .begin-main {
+  display: inline-block;
+  animation: beginPulse 2400ms ease-in-out infinite;
+}
+
+.begin-button::after {
+  content: '';
+  display: block;
+  width: 64%;
+  height: 1px;
+  margin: 11px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+  opacity: 0.9;
+}
+
+.begin-button.is-loading { opacity: 0.55; }
+.begin-button.is-loading .begin-main { animation: none; }
+.begin-button.is-hidden { opacity: 0; pointer-events: none; }
+
+@keyframes beginPulse {
+  0%, 100% { opacity: 0.74; }
+  50%      { opacity: 1; }
+}
+
+.intro-screen.is-fading {
+  opacity: 0;
+  transition: opacity 500ms linear;
+}
+
+/* Blush transition veil between envelope and revealed invitation */
+.blush-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, #fffaf4 0%, #fbeee6 45%, #f3d9d0 100%);
+}
+.blush-veil.is-active {
+  animation: veilPass 1600ms var(--ease-soft) forwards;
+}
+
+@keyframes veilPass {
+  0%   { opacity: 0; }
+  30%  { opacity: 1; }
+  48%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Center the vertical envelope cleanly on desktop over a deep wine backdrop */
+@media (min-width: 600px) {
+  .intro-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 49;
+    background: #2a0a14;
+    transition: opacity 500ms linear;
+  }
+  .intro-backdrop.is-fading { opacity: 0; }
+
+  .intro-screen {
+    left: 50%;
+    right: auto;
+    width: 480px;
+    max-width: 100%;
+    transform: translateX(-50%);
+  }
+}

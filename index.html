@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta name="color-scheme" content="only light">
+  <style>:root,html,body{color-scheme:only light}</style>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#e6dcd2" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Amandeep &amp; Amanjot · Wedding Invitation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/intro/intro.webp?v=4" fetchpriority="high" />
+  <link rel="stylesheet" href="style.css?v=43" />
+</head>
+<body>
+
+<!-- Cloned invitation site revealed after the envelope opens -->
+<iframe
+  id="invitationFrame"
+  class="invitation-frame"
+  src="invitation/index.html?v=8"
+  title="Amandeep &amp; Amanjot Wedding Invitation"
+  allow="autoplay"
+></iframe>
+
+<div id="device-frame">
+  <!-- Envelope opening (tap-to-open) -->
+  <div class="intro-screen" id="introScreen" role="button" tabindex="0" aria-label="Wedding invitation — tap to open">
+    <video
+      id="introVideo"
+      class="intro-video"
+      poster="assets/intro/intro.webp?v=4"
+      muted
+      playsinline
+      webkit-playsinline
+      disableremoteplayback
+      disablepictureinpicture
+      preload="auto"
+      aria-hidden="true"
+    ></video>
+
+    <button id="beginButton" class="begin-button" type="button" tabindex="0">
+      <span class="begin-main">Tap to open</span>
+    </button>
+  </div>
+</div>
+
+<!-- Blush veil transition between envelope and invitation -->
+<div class="blush-veil" id="blushVeil" aria-hidden="true"></div>
+
+<script src="script.js?v=33" defer></script>
+</body>
+</html>
